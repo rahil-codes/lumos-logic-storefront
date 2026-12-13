@@ -42,9 +42,11 @@ export function payments(api,{gateway=razorpay}){
  const paymentId=field(req.body.razorpay_payment_id)
  const filter={gatewayId,user:req.user._id}
  verify(gatewayId,paymentId,field(req.body.razorpay_signature))
+ const pending=await Checkout.findOne(filter)
+ if(!pending){
  const previous=await Order.findOne({...filter,paymentId})
  if(previous)return res.json(previous)
- const pending=await Checkout.findOne(filter)
+ }
  check(pending,'Checkout missing',404)
  const payment=await gateway('payments/'+encodeURIComponent(paymentId))
  check(payment.id===paymentId && payment.order_id===pending.gatewayId && payment.amount===pending.total*100 &&

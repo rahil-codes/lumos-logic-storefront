@@ -31,7 +31,7 @@ h1{font-size:clamp(40px,5.7vw,76px);letter-spacing:-.065em;margin:14px 0 6px}
 .row{justify-content:space-between}
 h2{font-size:31px;letter-spacing:-1.3px}
 .tabs,.filters{overflow:auto;margin-bottom:24px;padding:2px}
-.tabs button{font-weight:500;padding:11px 19px}
+.tabs button{flex-shrink:0;font-weight:500;padding:11px 19px}
 .filters input{width:120px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}
 .photo{position:relative}
@@ -60,7 +60,7 @@ nav{flex-wrap:wrap;height:auto;padding-block:15px;gap:12px}
 }
 @media(max-width:660px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-.hero{margin-top:18px;background-size:75% auto;background-position:180% center;border-radius:16px}
+.hero{margin-top:18px;background-size:86% 100%;background-position:161% center;border-radius:16px}
 .copy{padding:23px 16px;background:linear-gradient(90deg,var(--tone) 47%,transparent 69%)}
 .copy h1{font-size:34px;max-width:55%;line-height:1}
 .copy p{font-size:13px;margin-bottom:16px}
