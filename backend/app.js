@@ -1,3 +1,5 @@
+import {payments} from "./payments.js"
+import {orders} from "./orders.js"
 import {shopping} from "./shopping.js"
 import {products} from "./products.js"
 import express from 'express'
@@ -17,6 +19,8 @@ export function createApp(services={}){
  api.use((req,res,next)=>{req.body??={}; next()})
  api.get('/health',(req,res)=>res.json({ok:true}))
  accounts(api)
+ payments(api,services)
+ orders(api)
  shopping(api)
  products(api,services)
  app.use((req,res)=>res.status(404).json({error:'Route missing'}))
