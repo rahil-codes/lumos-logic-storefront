@@ -1,3 +1,4 @@
+import {products} from "./products.js"
 import express from 'express'
 import cors from 'cors'
 import {accounts,check} from './auth.js'
@@ -15,6 +16,7 @@ export function createApp(services={}){
  api.use((req,res,next)=>{req.body??={}; next()})
  api.get('/health',(req,res)=>res.json({ok:true}))
  accounts(api)
+ products(api,services)
  app.use((req,res)=>res.status(404).json({error:'Route missing'}))
  app.use((err,req,res,next)=>{
  if(err.code===11000)return res.status(409).json({error:'Record already exists'})
