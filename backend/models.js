@@ -1,7 +1,7 @@
 import mongoose from 'mongoose'
 const {Schema, model} = mongoose
 const ref = name => ({type: Schema.Types.ObjectId, ref:name, required:true})
-const entity = (name, fields) => model(name, new Schema(fields, {timestamps:true}))
+const entity = (name, fields) => model(name, new Schema(fields, {timestamps:true,optimisticConcurrency:true}))
 export const roles = ['Customer','Sales Person','Admin']
 export const User = entity('User',{
   name:String, email:{type:String,unique:true}, password:{type:String,select:false},

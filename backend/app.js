@@ -1,3 +1,4 @@
+import {shopping} from "./shopping.js"
 import {products} from "./products.js"
 import express from 'express'
 import cors from 'cors'
@@ -16,9 +17,11 @@ export function createApp(services={}){
  api.use((req,res,next)=>{req.body??={}; next()})
  api.get('/health',(req,res)=>res.json({ok:true}))
  accounts(api)
+ shopping(api)
  products(api,services)
  app.use((req,res)=>res.status(404).json({error:'Route missing'}))
  app.use((err,req,res,next)=>{
+ if(err.name==='VersionError')return res.status(409).json({error:'Data changed. Refresh and retry'})
  if(err.code===11000)return res.status(409).json({error:'Record already exists'})
  if(err.name==='CastError')return res.status(400).json({error:'Invalid identifier'})
  const code=err.status||500
