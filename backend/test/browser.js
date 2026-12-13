@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core'
 import { fixture } from './fixture.js'
-import { createServer } from '../../frontend/node_modules/vite/dist/node/index.js'
+import { testServer } from '../../frontend/test-server.js'
 import { once } from 'node:events'
 import assert from 'node:assert/strict'
 
@@ -9,10 +9,7 @@ let browser, vite, server
 try {
   server = f.app.listen(5000, '127.0.0.1')
   await once(server, 'listening')
-  vite = await createServer({
-    root: '../frontend',
-    server: { port: 5173, strictPort: true },
-  })
+  vite = await testServer()
   await vite.listen()
   browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH || '/usr/bin/chromium',
@@ -38,14 +35,17 @@ try {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.screenshot({ path: '../docs/mobile.png' })
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth))
-  await click('Sign in')
-  await page.getByLabel('Email').fill('customer@lumos.test')
-  await page.getByLabel('Password').fill(f.password)
-  await page
-    .locator('form')
-    .getByRole('button', { name: 'Sign in', exact: true })
-    .click()
-  await page.getByRole('button', { name: 'Orders' }).waitFor()
+  async function login(name) {
+    await click('Sign in')
+    await page.getByLabel('Email').fill(name + '@lumos.test')
+    await page.getByLabel('Password').fill(f.password)
+    await page
+      .locator('form')
+      .getByRole('button', { name: 'Sign in', exact: true })
+      .click()
+    await page.getByRole('button', { name: 'Orders' }).waitFor()
+  }
+  await login('customer')
   await click('Audio')
   await click('Add Studio Wireless to cart')
   await page.getByRole('button', { name: 'View cart' }).waitFor()
@@ -54,7 +54,25 @@ try {
   await page.getByText('Paid', { exact: true }).waitFor()
   await page.getByText('Studio Wireless × 1').waitFor()
   await page.screenshot({ path: '../docs/history.png' })
-  console.log('Chromium customer flow passed with mock Razorpay')
+  await click('Sign out')
+  await login('seller')
+  await click('Products')
+  await page.getByText('Studio Wireless', { exact: true }).waitFor()
+  await click('Orders')
+  await page.getByText('Studio Wireless × 1').waitFor()
+  await click('Sign out')
+  await login('admin')
+  await click('Users')
+  await page.getByText('seller2@lumos.test', { exact: false }).waitFor()
+  await click('Orders')
+  await page.getByText(/Total sales/).waitFor()
+  await page.getByLabel('Order status').selectOption('Shipped')
+  await page.waitForFunction(
+    () => document.querySelector('select')?.value === 'Shipped',
+  )
+  console.log(
+    'Chromium customer, seller and admin flows passed with mock Razorpay',
+  )
 } finally {
   await browser?.close()
   await vite?.close()
