@@ -21,9 +21,9 @@ export async function seed(password){
   const users=[]
   for(const [name,role] of [['admin','Admin'],['seller','Sales Person'],['seller2','Sales Person'],['customer','Customer']]){
     const email=name+'@lumos.test'
-    users.push(await User.findOneAndUpdate({email},{$setOnInsert:{name,email,role,password:await bcrypt.hash(password,12)}},{upsert:true,new:true}))
+    users.push(await User.findOneAndUpdate({email},{$setOnInsert:{name,email,role,password:await bcrypt.hash(password,12)}},{upsert:true,returnDocument:"after"}))
   }
-  for(const [i,[name,category,price,id]] of catalog.entries()){
+  for(const [i,[name,category,price,id]] of catalog.entries().toArray().reverse()){
     const owner=users[1+i%2]._id
     await Product.updateOne({name,owner},{$setOnInsert:{name,category,price,owner,image:'/images/'+id+'.jpg'}},{upsert:true})
   }
