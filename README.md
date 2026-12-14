@@ -105,7 +105,7 @@ Demo photos come from Unsplash. Each filename under frontend/public/images retai
 
 ## Release guide
 
-No remote publication or deployment has been performed. After approval, publish main and feature/storefront to the intended GitHub repository and open a pull request from feature/storefront into main. Include the verification results and screenshots. Deploy the reviewed revision only after approval.
+The [source repository](https://github.com/rahil-codes/lumos-logic-storefront) is public. Deployment and assessment submission are pending approval.
 
 1. Prepare an isolated Atlas database and a least-privilege database user. Allow the Render service's outbound addresses. Keep demo credentials off public deployments. For privileged testing in a private staging database, register separate test users and use Atlas to set one verified test user's role to Admin. Use **Users** to promote sellers.
 2. Configure Render Web Service with root **backend**, Node 24, build `npm ci --omit=dev`, start `npm start`, health path **/api/health**. Set NODE_ENV, MONGODB_URI, JWT_SECRET, FRONTEND_ORIGIN and the five provider variables above. Use the reserved Vercel HTTPS origin. Leave PORT to Render. The app expects one trusted proxy hop in production.

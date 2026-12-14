@@ -34,7 +34,7 @@ Follow the [local setup](README.md#run-locally). The demo server prints a new pa
 
 The Supertest suite uses a temporary MongoDB replica set and generated test identities. It covers public role injection, current-role enforcement, account disablement, product ownership, filters, mocked upload, personal lists, cross-customer access, seller privacy, live-key rejection, forged signatures, incorrect capture details, concurrent confirmations, changed carts, order updates and stats. Chromium exercises the customer purchase with a mocked Razorpay widget and gateway, then checks seller and admin screens. The screenshots in docs come from that run. Vite builds the production bundle.
 
-Real Cloudinary delivery and Razorpay test capture remain unverified. No live service, GitHub pull request or submission has been created. See the README release checklist.
+Real Cloudinary delivery and Razorpay test capture remain unverified. Deployment and assessment submission are pending approval. See the README release checklist.
 
 - Transactions require replica-set support. Test checkout assumes automatic capture. Pending records expire after seven days. If capture is delayed, retry confirmation from Cart in the same tab. Closing the tab can lose the response. There is no webhook reconciliation, so check the provider before starting a new payment after an ambiguous result. Separate payment attempts can create separate gateway orders.
 - The demo covers payment and fulfillment status. It has no shipping address collection, inventory reservation, tax calculation or refund processing. Sales are gross confirmed amounts.
